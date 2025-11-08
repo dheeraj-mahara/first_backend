@@ -1,0 +1,34 @@
+{
+    "ankush6985": {
+        "totalRequest": 9,
+        "success": 9,
+        "fail": 0,
+        "activities": [
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Success",
+                "statuscode": 200,
+                "responseTimeMs": 15,
+                "timestamp": "2025-11-08T09:07:39.744Z",
+                "message": "Schema saved successfully",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name5",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "cars",
+                            "create": "card",
+                            "id": "a8dd4805-16d7-44c3-adbe-057a7a03a10c"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            }
+        ]
+    }
+}

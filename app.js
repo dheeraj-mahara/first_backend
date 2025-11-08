@@ -1,42 +1,35 @@
-const express=require("express")
-const app=express()
-const PORT=process.env.PORT || 3000
+const express = require("express")
+const app = express()
 
-const {generateOtp,sendMail}=require("./utils/otp-manager")
-const path=require("path")
-require("dotenv").config()
+const PORT = process.env.PORT || 3000
+const path = require("path")
+const cookieParser = require('cookie-parser');
+
+
 app.use(express.json())
-app.use(express.static(path.join(__dirname,"public")))
-app.use(express.urlencoded({extended:true}))
+app.use(express.urlencoded({ extended: true }))
+app.use(express.static(path.join(__dirname, "public")))
+app.use(cookieParser());
+app.use('/uploads', express.static(path.join(__dirname,'uploads')))
+
+require("dotenv").config()
+const mainRounter = require("./routers/main")
+
+const  authRouter  = require("./routers/auth")
+const  schemaRonter  = require("./routers/schemaApi")
 
 
-app.set("view engine","ejs")
-let otp={}
+app.set("view engine", "ejs")
 
-app.get("/register",(req,res)=>{
-    res.render("signup")
-})
-app.post("/signup",async (req,res)=>{
-    const {fullname,passwordValue,emailValue,appname,numberValue}=req.body
-    console.log(fullname,passwordValue,emailValue,appname,numberValue)
-    otp[emailValue]={
-        otp:generateOtp(),
-        gmail:emailValue,
-        createAt:new Date().getTime(),
-        expire:new Date().getTime() + 5 * 60 * 1000
-    }
-    let result=await sendMail(emailValue,otp[emailValue].otp)
-    console.log(result)
-    if(result){
-        res.redirect(`/verify-otp?email=${encodeURIComponent(emailValue)}`)
-    }
-})
+ 
+app.use("/", mainRounter)
+app.use("/auth",authRouter)
+app.use("/api/schema",schemaRonter)
 
-app.get("/verify-otp",(req,res)=>{
-    res.send(req.query.email)
-})
 
-app.listen(PORT,()=>{
-    console.log(`server run on url: http://127.0.0.1:${PORT}`)
+
+
+
+app.listen(PORT, () => {
 })
 

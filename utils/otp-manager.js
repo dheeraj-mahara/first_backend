@@ -16,12 +16,13 @@ async function sendMail(email, otp) {
     subject: "OTP Verification",
     text: `Your Backcrafter account OTP is ${otp}. It’s valid for 5 minutes.`,
   };
+  
   try {
     const info = await transporter.sendMail(mailOptions);
-    console.log("Email sent:", info.response);
+    console.log("Email sent:", info.response ,otp);
     return true;
   } catch (err) {
-    console.log(err.maasge);
+    console.log(err.message , 'ccc');
   }
 }
 function generateOtp() {

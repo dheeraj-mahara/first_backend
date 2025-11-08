@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://kit.fontawesome.com/b3b89cf277.js" crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<style>
+    * {
+
+        font-family: sans-serif;
+    }
+
+    .scrhide::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+
+<body>
+
+    <div class="flex bg-bl ack w-full h-screen border bg-gray-950 justify-around">
+        <!-- <p class="text-blue-400"> BackCrafter</p> -->
+
+        <div class="flex flex-col justify-between h-[90%]">
+
+            <div class=" w-[18%] flex flex-col gap-[20px] items-cnter  pl-[10px]">
+                <h2 class=" text-blue-400 font-semibold text-[30px] mt-[27px] ">BackCrafter</h2>
+
+                <button
+                    class="profile flex items-center gap-[6px] pl-[10px] mt-[20px] rounded-[7px] bg-blue-700 h-[39px] w-[165px] text-white ">
+                    <i class="fa-solid fa-circle-user" style="color: #ffffff;"></i> profile</button>
+
+                <button
+                    class="Schem flex items-center gap-[6px] pl-[10px]  rounded-[7px]   h-[39px] w-[165px] text-white ">
+                    <i class="fa-solid fa-database pr-[5px]" style="color: #ffffff;"></i> Schem API</button>
+
+                <button
+                    class="Data flex items-center gap-[6px] pl-[10px]  rounded-[7px]   h-[39px] w-[165px] text-white ">
+                    <i class="fa-solid fa-file pr-[5px]" style="color: #ffffff;"></i> Data
+                    Save API</button>
+
+
+                <button
+                    class=" Auth flex items-center gap-[6px] pl-[10px]  rounded-[7px]   h-[39px] w-[165px] text-white ">
+                    <i class="fa-solid fa-shield pr-[5px]" style="color: #ffffff;"></i> Auth
+                    Handle API</button>
+            </div>
+
+
+            <div class="flex downprofile  bg-gray-900 rounded-[10px] p-1 gap-[10px]  mt-[47px] items-center">
+                <div class=" h-[40px] w-[40px] rounded-[50%] border-[1px] border-blue-400 border overflow-hidden">
+                    <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
+                        alt="">
+                </div>
+                <div class="leading-[21px]">
+                    <h4 class="text-blue-400 font-semibold text-[16px]">
+                        <%= detail.username || "username" %>
+                    </h4>
+
+                </div>
+
+
+            </div>
+
+            <div
+                class=" logbox hidden  border-2 border-blue-400 flex flex-col justify-center items-center p-3 gap-3 absolute left-[3%] top-70 bg-gray-900 rounded-[20px] w-[200px] ">
+                <div class=" h-[60px] w-[60px] rounded-[50%] border-[1px] border-blue-400 border overflow-hidden">
+                    <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
+                        alt="">
+                </div>
+                <p class="logcut cursor-pointer text-red-600 absolute top-3 font-bold left-40 border-2 rounded-[50%] p-1 h-[29px] w-[29px] flex items-center justify-center">X</p>
+                <div class="leading-[21px]">
+                    <h4 class="text-blue-400 font-semibold text-[16px]">
+                        <%= detail.username || "username" %>
+                    </h4>
+
+                </div>
+                <a href="/logout" class=" text-center bg-blue-400 cursor-pointer font-bold text-red-600 w-[90px] rounded-[10px]">Log-out</a>
+            </div>
+        </div>
+        <!--  2 -->
+
+        <div class="flex w-[80%] profiledata ">
+            <div class="  w-[60%] pl-[20px]  flex flex-col gap-[40px]">
+                <div class="flex gap-[20px]  mt-[47px] items-center">
+                    <div class=" h-[80px] w-[80px] rounded-[50%] border-[3px] border-blue-400 border overflow-hidden">
+                        <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
+                            alt="">
+                    </div>
+                    <div class="leading-[21px]">
+                        <h3 class="text-white font-semibold text-[20px]">
+                            <%= detail.username || "username" %>
+                        </h3>
+                        <p class="text-blue-400 font-bold">
+                            <%= detail.email || "usermail" %>
+                        </p>
+                        <p class="text-gray-500 text-[13px] font-bold">
+                            <i class="fa-solid fa-share fa-xs" style="color: #d9d9d9;"></i>
+                            <%= detail.fullname || "user" %>
+                        </p>
+                        <p class="text-gray-500 text-[13px] font-bold"><i class="fa-solid fa-phone fa-xs"
+                                style="color: #c4c8cf;"></i>
+                            +91<%= detail.number || "12345...." %>
+                        </p>
+
+                    </div>
+                    <div class="">
+                        <p class="keyicon border-blue-400 border-[2px] rounded-[10px] p-[2px] h-[30px] w-[30px]">🔑</p>
+                    </div>
+
+                </div>
+                <div class="flex gap-[20px] ">
+                    <div
+                        class="border-2 border-orange-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        <h1 class=" text-orange-300 font-bold text-[20px] pb-[3px]">
+                            <%= apdata.totalRequest %>
+                        </h1>
+                        <p class="text-gray-300 pb-[20px]">Tolal request</p>
+                    </div>
+                    <div
+                        class=" border-2 border-green-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        <h1 class=" text-green-400 font-bold text-[20px] pb-[3px]">
+                            <%= apdata.success %>
+                        </h1>
+                        <p class="text-gray-300 pb-[20px]">success</p>
+                    </div>
+                    <div
+                        class="border-2 border-red-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        <h1 class=" text-red-400 font-bold text-[20px] pb-[3px]">
+                            <%= apdata.fail %>
+                        </h1>
+                        <p class="text-gray-300 pb-[20px]"> Fail</p>
+                    </div>
+                    <div
+                        class="border-2 border-blue-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        <h1 class=" text-blue-400 font-bold text-[20px] pb-[3px]">
+                            <%= total %> <small>bytes</small>
+                        </h1>
+                        <p class="text-gray-300 pb-[20px]">Storage</p>
+                    </div>
+
+                </div>
+
+                <div class="leading-[50px] w-[90%] rounded-[20px] p-3 bg-gray-900 ">
+                    <h1 class="text-blue-400 font-semibold text-[18px]">All Request -</h1>
+                    <hr class="h-[2px] bg-blue-400 w-[95%]     ">
+
+
+                    <div class="h-[150px] overflow-auto scrhide">
+                        <% let i=1 %>
+                            <% apdata.activities.forEach(d=> {%>
+                                <p class="w-[95%] flex justify-between font-bold"><span class="text-white ">
+                                        <%=i %>. <%= d.message %>
+                                    </span> <span class="text-blue-400 font-bold">
+                                        <%=d.statuscode%>
+                                    </span></p>
+                    </div>
+                    <% i++ %>
+                        <% }); %>
+
+                </div>
+            </div>
+
+            <!-- api key box -->
+            <div
+                class="keybox hidden flex p-3 absolute justify-between items-center absolute border-[2px] border-blue-400 m-[20px] h-[55px] w-[43%] top-50 rounded-[10px] bg-gray-900">
+                <input type="text" readonly class="w-[75%] text-white border-none outline-none"
+                    value="<%= detail.apikey %>" id="apikeyInput">
+                <input type="submit"
+                    class="copykeybtn border text-gray-200 border-blue-400 rounded-[7px] p-1 w-[70px] bg-blue-700 font-bold"
+                    id="copyButton" value="copy">
+
+
+            </div>
+
+            <!-- 3 -->
+
+            <div class=" w-[40%] gap-[20px] flex flex-col items-center ">
+
+                <div class="mt-[27px] flex justify-between w-[80%]">
+                    <h1 class="text-white font-semibold text-[18px]">statistics</h1>
+                    <p class="text-gray-400 month">oct</p>
+
+
+
+
+                </div>
+                <hr class="h-[2px] bg-blue-400 w-[80%]  ">
+                <div class="leading-[30px] bg-gray-900 rounded-[20px] w-[80%] p-[10px]">
+                    <p class="w-[100%] flex justify-between  font-bold"><span class="text-blue-400 ">Success</span>
+                        <span class="text-blue-400 font-bold">
+                            <%= apdata.success/apdata.totalRequest *100%>%
+                        </span>
+                    </p>
+                    <p class="text-gray-400 font-bold text-[13px]">based on success request</p>
+                    <p class="bg-gray-900 text-[13px] p-[6px] w-fit rounded-[10px] text-gray-600 font-bold w-[80%]">
+                        Loading....</p>
+                </div>
+                <div class="leading-[30px] bg-gray-900 rounded-[20px] w-[80%] p-[10px]">
+                    <p class="w-[100%] flex justify-between font-bold"><span class="text-red-400 ">Fail</span> <span
+                            class="text-blue-400 font-bold">
+                            <%= apdata.fail/apdata.totalRequest *100%>%
+                        </span></p>
+                    <p class="text-gray-400 font-bold text-[13px]">based on fail request</p>
+                    <p class="bg-gray-900 text-[13px] p-[6px] w-fit rounded-[10px] text-gray-600 font-bold w-[80%]">
+                        Loading.... </p>
+                </div>
+
+                <div>
+                    <h3>knsld <span>98%</span></h3>
+                    <p>wdsc</p>
+                    <span>dvfdsasdf asknfdssl</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 2  - (1) -->
+        <div class="w-[80%] schemdata hidden">
+            <h1
+                class=" pb-[10px] text-blue-500 font-semibold text-[30px] mt-[27px] border-b-[2px] border-white w-[100%]">
+                <i class="fa-solid fa-wrench " style="color: #ffffff;"></i> Schema Api Management
+            </h1>
+            <p class="text-blue-400 text-[18px] mt-[30px] ">API Name : Creat Collention Schema</p>
+            <p class="text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its fields
+                using a JSON payload.</p>
+
+            <div style="scrollbar-width: none; -ms-overflow-style: none;"
+                class="border-l-[2px] border-blue-400 m-[20px] h-[60%] w-[80%] rounded-[10px] bg-gray-900 overflow-auto">
+                <button
+                    class=" copybtn border text-gray-200 border-blue-400 absolute top-[37%] left-[75%] rounded-[7px] p-1 w-[70px] bg-blue-700 font-bold "
+                    onclick="copycode(this)">copy</button>
+
+                <pre> <code class="text-white copyText">
+                        //Example Create a new 'articles' Collention
+    fetch('http://api.BackCrafter.io/v1/Schema/create',{
+        method: 'POST',
+        header: {
+            'Aurhoritization': 'Bearer sk_live_xxxxxxx',
+            'Content-type': 'application/json'
+        },
+        body: JSON.styingfy({
+            name:'articles',
+            fields:[
+            {name:'title',type:'string',required: true},
+            {name: 'content',type: 'text'},
+            {name:'pubished_at', type: 'datetime'}
+            ]
+        })
+    })
+    .then(res => res.json())
+    <!-- .then(data => console.log('Schema Created:', data)); -->
+                    </code></pre>
+
+            </div>
+
+        </div>
+
+        <!-- 2 - (2) -->
+
+        <div class="w-[80%] datapanel hidden">
+
+            <h1
+                class=" pb-[10px] text-blue-500 font-semibold text-[30px] mt-[27px] border-b-[2px] border-white w-[100%]">
+                <i class="fa-solid fa-file pr-[5px]" style="color: #ffffff;"></i> Data Management
+            </h1>
+            <!-- <p class="text-blue-400 text-[18px] mt-[30px] ">API Name : Creat Collention Schema</p>
+                <p class="text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its fields using a JSON payload.</p>
+        -->
+
+        </div>
+
+        <!-- 2 - (3) -->
+
+        <div class="w-[80%] authdata hidden">
+            <h1
+                class=" pb-[10px] text-blue-500 font-semibold text-[30px] mt-[27px] border-b-[2px] border-white w-[100%]">
+                <i class="fa-solid fa-shield pr-[5px]" style="color: #ffffff;"></i> Auth Handle Management
+            </h1>
+            <!-- <p class="text-blue-400 text-[18px] mt-[30px] ">API Name : Creat Collention Schema</p>
+                <p class="text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its fields using a JSON payload.</p> -->
+
+
+        </div>
+    </div>
+
+
+    <script src="/js/index.js"></script>
+</body>
+
+</html>
