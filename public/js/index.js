@@ -16,12 +16,21 @@ const apikeyInput = document.getElementById('apikeyInput');
 const logcut = document.querySelector('.logcut');
 
 const logbox = document.querySelector('.logbox');
+const leftarrow = document.querySelector('.leftarrow');
+const leftbox = document.querySelector('.leftbox');
 
 
 logcut.addEventListener("click",()=>{
 logbox.classList.add('hidden')
 
 })
+leftarrow.addEventListener("click", () => {
+    leftbox.classList.toggle('hidden');
+    // console.log('asd');
+});
+
+
+
 
 
 downprofile.addEventListener('click',()=>{

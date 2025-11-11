@@ -1,27 +1,265 @@
 {
-    "ankush6985": {
-        "totalRequest": 9,
-        "success": 9,
-        "fail": 0,
+    "dheeraj7986": {
+        "totalRequest": 10,
+        "success": 3,
+        "fail": 7,
         "activities": [
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/create",
+                "responseStatus": "Success",
+                "statuscode": 200,
+                "responseTimeMs": 14,
+                "timestamp": "2025-11-11T09:41:24.741Z",
+                "message": "Schema saved successfully",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": [
+                            {
+                                "name": "username",
+                                "type": "string",
+                                "reauired": "true"
+                            },
+                            {
+                                "name": "email",
+                                "type": "text"
+                            },
+                            {
+                                "name": "post",
+                                "type": "array"
+                            },
+                            {
+                                "name": "create",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "query": {}
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 400,
+                "responseTimeMs": 11,
+                "timestamp": "2025-11-11T09:43:10.932Z",
+                "message": "Invalid file name: 'no file avilabli of such name",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "Dheeraj",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 401,
+                "responseTimeMs": 14,
+                "timestamp": "2025-11-11T09:43:18.592Z",
+                "message": "email type should be text while string",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 401,
+                "responseTimeMs": 22,
+                "timestamp": "2025-11-11T09:43:42.965Z",
+                "message": "email type should be text while string",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 401,
+                "responseTimeMs": 29,
+                "timestamp": "2025-11-11T09:44:11.955Z",
+                "message": "email type should be text while string",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 401,
+                "responseTimeMs": 13,
+                "timestamp": "2025-11-11T09:44:21.780Z",
+                "message": "email type should be text while string",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 401,
+                "responseTimeMs": 11,
+                "timestamp": "2025-11-11T09:47:56.191Z",
+                "message": "post type should be array while string",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/create",
+                "responseStatus": "Success",
+                "statuscode": 200,
+                "responseTimeMs": 17,
+                "timestamp": "2025-11-11T09:48:28.874Z",
+                "message": "Schema saved successfully",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name1",
+                        "fields": [
+                            {
+                                "name": "username",
+                                "type": "string",
+                                "reauired": "true"
+                            },
+                            {
+                                "name": "email",
+                                "type": "string"
+                            },
+                            {
+                                "name": "post",
+                                "type": "string"
+                            },
+                            {
+                                "name": "create",
+                                "type": "number"
+                            }
+                        ]
+                    },
+                    "query": {}
+                }
+            },
+            {
+                "method": "POST",
+                "endpoint": "/api/schema/maincreate?=",
+                "responseStatus": "Fail",
+                "statuscode": 400,
+                "responseTimeMs": 13,
+                "timestamp": "2025-11-11T09:48:43.716Z",
+                "message": "Invalid file name: 'no file avilabli of such name",
+                "ip": "::ffff:127.0.0.1",
+                "request": {
+                    "body": {
+                        "name": "name",
+                        "fields": {
+                            "username": "dheeraj",
+                            "email": "mehradheeraj314@gmail.com",
+                            "post": "deplove",
+                            "create": "world"
+                        }
+                    },
+                    "query": {
+                        "": ""
+                    }
+                }
+            },
             {
                 "method": "POST",
                 "endpoint": "/api/schema/maincreate?=",
                 "responseStatus": "Success",
                 "statuscode": 200,
-                "responseTimeMs": 15,
-                "timestamp": "2025-11-08T09:07:39.744Z",
+                "responseTimeMs": 21,
+                "timestamp": "2025-11-11T09:48:53.587Z",
                 "message": "Schema saved successfully",
                 "ip": "::ffff:127.0.0.1",
                 "request": {
                     "body": {
-                        "name": "name5",
+                        "name": "name1",
                         "fields": {
                             "username": "dheeraj",
                             "email": "mehradheeraj314@gmail.com",
-                            "post": "cars",
-                            "create": "card",
-                            "id": "a8dd4805-16d7-44c3-adbe-057a7a03a10c"
+                            "post": "deplove",
+                            "create": null,
+                            "id": "b700beaa-fa24-4297-875f-962fd52189ec"
                         }
                     },
                     "query": {

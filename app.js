@@ -26,10 +26,17 @@ app.use("/", mainRounter)
 app.use("/auth",authRouter)
 app.use("/api/schema",schemaRonter)
 
-
-
-
-
-app.listen(PORT, () => {
+if (process.env.NODE_ENV == "developement") {
+    app.listen(PORT ,()=>{
+        console.log("server run at http://127.0.0.1:"+ PORT);
+        
+    } )
+} else{
+app.listen(8080,"0.0.0.0",()=>{
+    console.log("server starn at http://0.0.0.0:8080");
+    
 })
+}
+
+
 

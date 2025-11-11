@@ -17,14 +17,39 @@
     .scrhide::-webkit-scrollbar {
         display: none;
     }
+
+    .leftbox {
+        transition: all 0.3s ease;
+    }
+
+    @media screen and (max-width: 1000px) {
+        .leftbox {
+            display: flex;
+        }
+
+        .leftbox.hidden {
+            display: none;
+        }
+
+        .leftarrow {
+            display: flex;
+        }
+
+        .profiledata {
+            width: 95%;
+        }
+    }
 </style>
 
 <body>
 
     <div class="flex bg-bl ack w-full h-screen border bg-gray-950 justify-around">
         <!-- <p class="text-blue-400"> BackCrafter</p> -->
+        <div class="mt-[20px] leftarrow  flex">
+            <p class="text-blue-400 leading-2 "> ➡ <br> ⬅</p>
+        </div>
 
-        <div class="flex flex-col justify-between h-[90%]">
+        <div class="leftbox  flex flex-col justify-between h-[90%]">
 
             <div class=" w-[18%] flex flex-col gap-[20px] items-cnter  pl-[10px]">
                 <h2 class=" text-blue-400 font-semibold text-[30px] mt-[27px] ">BackCrafter</h2>
@@ -71,14 +96,17 @@
                     <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
                         alt="">
                 </div>
-                <p class="logcut cursor-pointer text-red-600 absolute top-3 font-bold left-40 border-2 rounded-[50%] p-1 h-[29px] w-[29px] flex items-center justify-center">X</p>
+                <p
+                    class="logcut cursor-pointer text-red-600 absolute top-3 font-bold left-40 border-2 rounded-[50%] p-1 h-[22px] w-[22px] flex items-center justify-center">
+                    X</p>
                 <div class="leading-[21px]">
                     <h4 class="text-blue-400 font-semibold text-[16px]">
                         <%= detail.username || "username" %>
                     </h4>
 
                 </div>
-                <a href="/logout" class=" text-center bg-blue-400 cursor-pointer font-bold text-red-600 w-[90px] rounded-[10px]">Log-out</a>
+                <a href="/logout"
+                    class=" text-center bg-blue-400 cursor-pointer font-bold text-red-600 w-[90px] rounded-[10px]">Log-out</a>
             </div>
         </div>
         <!--  2 -->
@@ -114,28 +142,44 @@
                 </div>
                 <div class="flex gap-[20px] ">
                     <div
-                        class="border-2 border-orange-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        class="border-2 border-orange-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-orange-300 font-bold text-[20px] pb-[3px]">
-                            <%= apdata.totalRequest %>
+                            <% if (apdata) { %>
+
+                                <%= apdata.totalRequest %>
+                                    <% } else { %>
+                                        0
+                                        <% } %>
                         </h1>
-                        <p class="text-gray-300 pb-[20px]">Tolal request</p>
+                        <p class="text-gray-300 pb-[20px]">Total request</p>
                     </div>
                     <div
-                        class=" border-2 border-green-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        class=" border-2 border-green-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-green-400 font-bold text-[20px] pb-[3px]">
-                            <%= apdata.success %>
+                            <% if (apdata) { %>
+
+                                <%= apdata.success || 0 %>
+                                    <% } else { %>
+                                        0
+                                        <% } %>
                         </h1>
                         <p class="text-gray-300 pb-[20px]">success</p>
                     </div>
                     <div
-                        class="border-2 border-red-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        class="border-2 border-red-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-red-400 font-bold text-[20px] pb-[3px]">
-                            <%= apdata.fail %>
+                            <% if (apdata) { %>
+
+                                <%= apdata.fail %>
+                                    <% } else { %>
+                                        0
+                                        <% } %>
+
                         </h1>
                         <p class="text-gray-300 pb-[20px]"> Fail</p>
                     </div>
                     <div
-                        class="border-2 border-blue-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[25px] rounded-[20px] pl-[10px]">
+                        class="border-2 border-blue-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-blue-400 font-bold text-[20px] pb-[3px]">
                             <%= total %> <small>bytes</small>
                         </h1>
@@ -149,17 +193,20 @@
                     <hr class="h-[2px] bg-blue-400 w-[95%]     ">
 
 
-                    <div class="h-[150px] overflow-auto scrhide">
-                        <% let i=1 %>
-                            <% apdata.activities.forEach(d=> {%>
-                                <p class="w-[95%] flex justify-between font-bold"><span class="text-white ">
-                                        <%=i %>. <%= d.message %>
-                                    </span> <span class="text-blue-400 font-bold">
-                                        <%=d.statuscode%>
-                                    </span></p>
-                    </div>
-                    <% i++ %>
-                        <% }); %>
+                    <% if (apdata) { %>
+
+                        <div class="h-[150px] overflow-auto scrhide">
+          
+                                <% apdata.activities.forEach((d,i)=> {%>
+                                    <p class="w-[95%] flex justify-between font-bold"><span class="text-white ">
+                                            <%=i+1 %>. <%= d.message %>
+                                        </span> <span class="text-blue-400 font-bold">
+                                            <%=d.statuscode%>
+                                        </span></p>
+                                        <% }); %>
+                        </div>
+                                <% } %>
+
 
                 </div>
             </div>
@@ -192,21 +239,31 @@
                 <div class="leading-[30px] bg-gray-900 rounded-[20px] w-[80%] p-[10px]">
                     <p class="w-[100%] flex justify-between  font-bold"><span class="text-blue-400 ">Success</span>
                         <span class="text-blue-400 font-bold">
-                            <%= apdata.success/apdata.totalRequest *100%>%
+                            <% if (apdata) { %>
+
+                                <%= apdata.success/apdata.totalRequest *100%>%
+                                    <% } else { %>
+                                        0 %
+                                        <% } %>
                         </span>
                     </p>
                     <p class="text-gray-400 font-bold text-[13px]">based on success request</p>
                     <p class="bg-gray-900 text-[13px] p-[6px] w-fit rounded-[10px] text-gray-600 font-bold w-[80%]">
-                        Loading....</p>
+                        explore more....</p>
                 </div>
                 <div class="leading-[30px] bg-gray-900 rounded-[20px] w-[80%] p-[10px]">
                     <p class="w-[100%] flex justify-between font-bold"><span class="text-red-400 ">Fail</span> <span
                             class="text-blue-400 font-bold">
-                            <%= apdata.fail/apdata.totalRequest *100%>%
+                            <% if (apdata) { %>
+
+                                <%= apdata.fail/apdata.totalRequest *100%>%
+                                    <% } else { %>
+                                        0 %
+                                        <% } %>
                         </span></p>
                     <p class="text-gray-400 font-bold text-[13px]">based on fail request</p>
                     <p class="bg-gray-900 text-[13px] p-[6px] w-fit rounded-[10px] text-gray-600 font-bold w-[80%]">
-                        Loading.... </p>
+                        explore more.... </p>
                 </div>
 
                 <div>
