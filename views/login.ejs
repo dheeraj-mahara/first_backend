@@ -103,6 +103,21 @@
         animation: l6-2 1s infinite;
     }
 
+@media screen and (max-width:700px) {
+    .formbox{
+        width: 90%;
+        padding-top: 5px ;
+        padding-bottom: 5px;
+    }
+    .loginpassword{
+        left: 40%;
+    }
+    .doup{
+        margin-bottom: 45px;
+    }
+}
+
+
     @keyframes l6-1 {
 
         50%,
@@ -127,19 +142,19 @@
     </div>
     <div class="w-full h-screen bg-zinc-900 text-white flex justify-center items-center">
         <div
-            class="flex flex-col items-center gap-5 w-[550px] py-8 px-6 rounded-2xl border border-blue-500 shadow-[0_0_10px_#00ff88]">
+            class=" doup formbox flex flex-col items-center  w-[550px] py-8  rounded-2xl border border-blue-500 shadow-[0_0_10px_#00ff88]">
             <!-- Heading -->
             <h2 class="text-3xl font-semibold text-center">
                 <span class="text-blue-500">Join</span> the
                 <span class="text-blue-500">Backend</span> Platform
             </h2>
-            <p class="text-gray-400 text-sm text-center -mt-2 mb-2">
+            <p class="text-gray-400 text-sm text-center mt-1 mb-2">
                 Build, store, and manage your web data securely — all in one place.
             </p>
 
             <!-- Input rows -->
             <form action="/logindata" method="post"
-                class="flex flex-col items-center gap-5 w-[550px] py-4 px-6 rounded-2xl ">
+                class=" formbox flex flex-col items-center gap-5 pl-7 w-[550px] py-4 px-6 rounded-2xl ">
                 <div class="w-[90%] flex gap-3">
                     <input type="text"
                         class="signup-inputs w-full border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
@@ -156,7 +171,7 @@
 
                 <!-- Button -->
                 <button type="submit" id="create"
-                    class="w-[90%] py-3 text-white cursor-pointer bg-blue-800 hover:bg-blue-700 text-black font-semibold text-lg rounded-lg transition-all duration-200 shadow-[0_0_5px_#00ff88] hover:shadow-[0_0_8px_#00ff88]">
+                    class="w-[90%] py-3  cursor-pointer bg-blue-800 hover:bg-blue-700 text-black font-semibold text-lg rounded-lg transition-all duration-200 shadow-[0_0_5px_#00ff88] hover:shadow-[0_0_8px_#00ff88]">
                     Login
                 </button>
 
@@ -164,12 +179,12 @@
 
            
 
-            <p class="text-gray-400 text-sm">
+            <p class="text-gray-400 text-sm pl-11">
                 Creat a new account?
                 <a href="/auth/register" class="text-blue-400 hover:underline">Creat here</a>
             </p>
         </div>
-         <div class=" p-2 rounded-[20px] flex  flex-col border-2 border-blue-600">
+         <div class=" loginpassword p-2 rounded-[20px] text-[12px] flex  flex-col border-2 border-blue-600 bg-black absolute left-[5%] bottom-[1%]">
                 <p class="text-gray-300">use -></p>
                 <p class="text-gray-300">username -> dheeraj7986</p>
                 <p class="text-gray-300">password -> @dheeraj</p>

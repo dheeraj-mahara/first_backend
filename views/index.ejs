@@ -19,39 +19,196 @@
     }
 
     .leftbox {
-        transition: all 0.3s ease;
+        transition: all 0.7s ease;
     }
 
+
+
     @media screen and (max-width: 1000px) {
+      
+        .prebox{
+            height: 45%;
+        }
         .leftbox {
             display: flex;
+            position: absolute;
+            padding: 3px;
+            background-color: #292222;
+            /* transform: translateX(30px); */
+            top: 5%;
+            left: 4%;
+
+
         }
 
-        .leftbox.hidden {
-            display: none;
+        .show {
+            transform: translateX(-120%);
+        }
+
+        .logbox {
+            width: 160px;
         }
 
         .leftarrow {
             display: flex;
+            z-index: 1;
         }
 
         .profiledata {
             width: 95%;
         }
+
+        .alldata {
+            gap: 20px;
+        }
+
+        .reqbox {
+            line-height: 40px;
+            height: 120px;
+        }
+
+        .fourbox {
+            height: 80px;
+            width: 110px;
+            font-size: small;
+            line-height: 14px;
+        }
+
+        .fourbox p {
+            padding-bottom: 1px;
+        }
+
+        .fourbox h1 {
+            font-size: large;
+        }
+
+        .downprofile {
+            background-color: #4d4747;
+            ;
+        }
+
+        .keybox {
+            top: 27%;
+        }
+
+    }
+
+
+    @media screen and (max-width: 700px) {
+        .profiledata {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .alldata,
+        .allfour {
+            width: 90%;
+            padding-left: 0;
+            align-items: center;
+            /* justify-content: center; */
+        }
+
+        .keybox {
+            width: 70%;
+            top: 23%;
+            margin: 0;
+        }
+
+        .main {
+            height: auto;
+            min-height: 100vh;
+        }
+
+        .namebox {
+            font-size: small;
+        }
+
+        .staticbox {
+            width: 85%;
+        }
+
+        .staticbox div {
+            width: 90%;
+        }
+
+        .fourbox {
+            font-size: 12px;
+            padding: 3px;
+            height: 70px;
+            width: 70px;
+            text-align: center;
+        }
+
+        .fourbox p {
+            padding-bottom: 1px;
+        }
+
+        .fourbox h1 {
+            font-size: 15px;
+        }
+
+        /* .leftbox {
+            left: 10%;
+        } */
+    }
+
+    @media screen and (max-width: 400px) {
+
+        .alldata {
+            width: 99%;
+        }
+
+        .imgbox {
+            height: 50px;
+            width: 50px;
+            border-width: 2px;
+        }
+
+        .namebox {
+            gap: 10px;
+        }
+
+        .usrname h3,
+        p {
+            font-size: small;
+        }
+
+        .allfour {
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .leftbox {
+            left: 0%;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            top: 0;
+        }
+        .leftinner{
+            width: 90%;
+            align-items: center;
+        }
+        .leftinner h2,button {
+            width: 90%;
+        }
+        .downprofile{width: 90%;
+        margin: auto;}
+
     }
 </style>
 
 <body>
 
-    <div class="flex bg-bl ack w-full h-screen border bg-gray-950 justify-around">
+    <div class=" main flex bg-bl ack w-full h-screen border bg-gray-950 justify-around">
         <!-- <p class="text-blue-400"> BackCrafter</p> -->
-        <div class="mt-[20px] leftarrow  flex">
+        <div class="mt-[20px] leftarrow absolute left-3 hidden  flex">
             <p class="text-blue-400 leading-2 "> ➡ <br> ⬅</p>
         </div>
 
-        <div class="leftbox  flex flex-col justify-between h-[90%]">
+        <div class="leftbox show rounded-[10px]  flex flex-col justify-between h-[90%]">
 
-            <div class=" w-[18%] flex flex-col gap-[20px] items-cnter  pl-[10px]">
+            <div class=" leftinner w-[18%] flex flex-col gap-[20px] items-cnter  pl-[10px]">
                 <h2 class=" text-blue-400 font-semibold text-[30px] mt-[27px] ">BackCrafter</h2>
 
                 <button
@@ -76,11 +233,11 @@
 
 
             <div class="flex downprofile  bg-gray-900 rounded-[10px] p-1 gap-[10px]  mt-[47px] items-center">
-                <div class=" h-[40px] w-[40px] rounded-[50%] border-[1px] border-blue-400 border overflow-hidden">
+                <div class="  h-[40px] w-[40px] rounded-[50%] border-[1px] border-blue-400 border overflow-hidden">
                     <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
                         alt="">
                 </div>
-                <div class="leading-[21px]">
+                <div class="  leading-[21px]">
                     <h4 class="text-blue-400 font-semibold text-[16px]">
                         <%= detail.username || "username" %>
                     </h4>
@@ -97,7 +254,7 @@
                         alt="">
                 </div>
                 <p
-                    class="logcut cursor-pointer text-red-600 absolute top-3 font-bold left-40 border-2 rounded-[50%] p-1 h-[22px] w-[22px] flex items-center justify-center">
+                    class="logcut cursor-pointer text-red-600 absolute top-3 font-bold left-30 border-2 rounded-[50%] p-1 h-[22px] w-[22px] flex items-center justify-center">
                     X</p>
                 <div class="leading-[21px]">
                     <h4 class="text-blue-400 font-semibold text-[16px]">
@@ -112,13 +269,14 @@
         <!--  2 -->
 
         <div class="flex w-[80%] profiledata ">
-            <div class="  w-[60%] pl-[20px]  flex flex-col gap-[40px]">
-                <div class="flex gap-[20px]  mt-[47px] items-center">
-                    <div class=" h-[80px] w-[80px] rounded-[50%] border-[3px] border-blue-400 border overflow-hidden">
+            <div class=" alldata  w-[60%] pl-[20px]  flex flex-col gap-[40px]">
+                <div class="flex gap-[20px]  mt-[47px] items-center namebox">
+                    <div
+                        class="imgbox h-[80px] w-[80px] rounded-[50%] border-[3px] border-blue-400 border overflow-hidden">
                         <img class="object-cover h-full w-full " src="<%=detail.image  %>" height="100%" width="100%"
                             alt="">
                     </div>
-                    <div class="leading-[21px]">
+                    <div class="leading-[21px] usrname">
                         <h3 class="text-white font-semibold text-[20px]">
                             <%= detail.username || "username" %>
                         </h3>
@@ -140,9 +298,9 @@
                     </div>
 
                 </div>
-                <div class="flex gap-[20px] ">
+                <div class="allfour justify-around flex gap-[20px] ">
                     <div
-                        class="border-2 border-orange-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
+                        class="fourbox border-2 border-orange-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-orange-300 font-bold text-[20px] pb-[3px]">
                             <% if (apdata) { %>
 
@@ -154,7 +312,7 @@
                         <p class="text-gray-300 pb-[20px]">Total request</p>
                     </div>
                     <div
-                        class=" border-2 border-green-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
+                        class="fourbox border-2 border-green-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-green-400 font-bold text-[20px] pb-[3px]">
                             <% if (apdata) { %>
 
@@ -166,7 +324,7 @@
                         <p class="text-gray-300 pb-[20px]">success</p>
                     </div>
                     <div
-                        class="border-2 border-red-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
+                        class="fourbox border-2 border-red-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-red-400 font-bold text-[20px] pb-[3px]">
                             <% if (apdata) { %>
 
@@ -179,7 +337,7 @@
                         <p class="text-gray-300 pb-[20px]"> Fail</p>
                     </div>
                     <div
-                        class="border-2 border-blue-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
+                        class="fourbox border-2 border-blue-400 bg-gray-900 h-[100px] w-[120px] flex flex-col justify-center leading-[20px] rounded-[20px] p-3">
                         <h1 class=" text-blue-400 font-bold text-[20px] pb-[3px]">
                             <%= total %> <small>bytes</small>
                         </h1>
@@ -195,17 +353,28 @@
 
                     <% if (apdata) { %>
 
-                        <div class="h-[150px] overflow-auto scrhide">
-          
-                                <% apdata.activities.forEach((d,i)=> {%>
-                                    <p class="w-[95%] flex justify-between font-bold"><span class="text-white ">
-                                            <%=i+1 %>. <%= d.message %>
-                                        </span> <span class="text-blue-400 font-bold">
-                                            <%=d.statuscode%>
-                                        </span></p>
-                                        <% }); %>
+                        <div class=" reqbox h-[150px] overflow-auto scrhide">
+
+                            <% apdata.activities.forEach((d,i)=> {%>
+                                <p class="w-[95%] flex justify-between font-bold">
+                                    <span class="text-white w-[80%] ">
+
+                                        <span></span>
+
+                                        <input type="text" readonly class="w-[100%] text-white border-none outline-none"
+                                            value="<%= i+1 %>.  <%= d.message %>">
+                                    </span>
+
+
+                                    <span class="text-blue-400 font-bold">
+                                        <%=d.statuscode%>
+                                    </span>
+
+                                </p>
+
+                                <% }); %>
                         </div>
-                                <% } %>
+                        <% } %>
 
 
                 </div>
@@ -225,11 +394,11 @@
 
             <!-- 3 -->
 
-            <div class=" w-[40%] gap-[20px] flex flex-col items-center ">
+            <div class=" staticbox w-[40%] gap-[20px] flex flex-col items-center ">
 
                 <div class="mt-[27px] flex justify-between w-[80%]">
                     <h1 class="text-white font-semibold text-[18px]">statistics</h1>
-                    <p class="text-gray-400 month">oct</p>
+                    <p class="text-gray-400 month">...</p>
 
 
 
@@ -285,8 +454,8 @@
             <p class="text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its fields
                 using a JSON payload.</p>
 
-            <div style="scrollbar-width: none; -ms-overflow-style: none;"
-                class="border-l-[2px] border-blue-400 m-[20px] h-[60%] w-[80%] rounded-[10px] bg-gray-900 overflow-auto">
+            <div  style="scrollbar-width: none; -ms-overflow-style: none;"
+                class=" prebox [2px] border-blue-400 m-[20px] h-[60%] w-[80%] rounded-[10px] bg-gray-900 overflow-auto">
                 <button
                     class=" copybtn border text-gray-200 border-blue-400 absolute top-[37%] left-[75%] rounded-[7px] p-1 w-[70px] bg-blue-700 font-bold "
                     onclick="copycode(this)">copy</button>

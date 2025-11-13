@@ -126,8 +126,10 @@
     }
 
 
+
+
     .neon-border {
-        border: 1px solid green;
+        border: 1px solid blue;
         box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
         transition: box-shadow 0.3s ease;
     }
@@ -138,29 +140,44 @@
         box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
     }
 
-    /* The drag-and-drop area styling */
     .drag-drop-area {
         border: 2px dashed rgba(0, 255, 136, 0.5);
         transition: border-color 0.3s ease, background-color 0.3s ease;
     }
 
-    /* Style when a file is actively being dragged over the area */
     .drag-drop-area.is-dragover {
         border-color: var(--primary);
         background-color: rgba(0, 255, 136, 0.15);
-        /* Stronger glow when active */
         box-shadow: 0 0 5px rgb(13, 151, 13);
     }
 
-    /* The modal backdrop is now the main drag target */
     .modal-backdrop.is-dragover {
-        /* Optional visual cue for the whole screen when dragging over */
         box-shadow: inset 0 0 100px rgba(0, 255, 136, 0.2);
         border: 2px dashed rgb(27, 126, 27);
     }
+
+    @media screen and (max-width: 1000px) {
+        .joinbox {
+            height: auto;
+            padding: 20px 10px;
+            min-height: 100vh;
+        }
+
+        .joininner {
+            height: 90%;
+            padding: 15px;
+            gap: 10px;
+        }
+    }
+
+    @media screen and (max-width: 420px) {
+        .joininner h2 {
+            font-size: 22px;
+        }
+    }
 </style>
 
-<body class="overflow-hidden">
+<body>
     <div class="loader-overlay bg-zinc-900 hidden" id="overlay">
 
         <div class="loader"></div>
@@ -202,7 +219,8 @@
                     <i class="fas fa-cloud-upload-alt text-4xl mb-3" style="    color: #00ff88;;"></i>
                     <input type="file" id="file-input" class="hidden" accept="image/*">
                     <label for="file-input"
-                        class="cursor-pointer bg-transparent text-white font-semibold py-2 px-6 rounded-lg neon-border hover:bg-black/20 transition-colors duration-200 " id="dragarea">
+                        class="cursor-pointer bg-transparent text-white font-semibold py-2 px-6 rounded-lg neon-border hover:bg-black/20 transition-colors duration-200 "
+                        id="dragarea">
                         Drop file & Browse Files
                     </label>
                 </div>
@@ -210,7 +228,7 @@
 
             <div class="flex space-x-4 mt-8">
                 <button id="create"
-                    class="flex-1 bg-green-500  font-bold py-3 rounded-lg shadow-[0_0_5px_#00ff88] text-white hover:bg-green-600 cursor-pointer transition-all"
+                    class="flex-1 bg-blue-500  font-bold py-3 rounded-lg shadow-[0_0_5px_#00ff88] text-white hover:bg-blue-600 cursor-pointer transition-all"
                     id="sendData">
                     Save & Upload
                 </button>
@@ -221,13 +239,13 @@
 
 
 
-    <div class="w-full h-screen bg-zinc-900 text-white flex justify-center items-center detail">
+    <div class="w-full joinbox h-screen bg-zinc-900 text-white flex justify-center items-center detail">
         <div
-            class="flex flex-col items-center gap-5 w-[550px] py-8 px-6 rounded-2xl border border-green-500 shadow-[0_0_10px_#00ff88]">
+            class="flex joininner flex-col items-center gap-5 w-[550px] py-8 px-6 rounded-2xl border border-blue-500 shadow-[0_0_10px_#00ff88]">
             <!-- Heading -->
             <h2 class="text-3xl font-semibold text-center">
-                <span class="text-green-500">Join</span> the
-                <span class="text-green-500">Backend </span> Platform
+                <span class="text-blue-500">Join</span> the
+                <span class="text-blue-500">Backend </span> Platform
             </h2>
             <p class="text-gray-400 text-sm text-center -mt-2 mb-2">
                 Build, store, and manage your web data securely — all in one place.
@@ -236,44 +254,44 @@
             <!-- Input rows -->
             <div class="w-[90%] flex gap-3">
                 <input type="text"
-                    class="signup-inputs w-1/2 border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                    class="signup-inputs w-1/2 border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                     placeholder="Enter Fullname" id="fullname" />
                 <input type="email"
-                    class="signup-inputs w-1/2 border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                    class="signup-inputs w-1/2 border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                     placeholder="Enter Email" id="email" />
             </div>
 
             <input type="number"
-                class="w-[90%] signup-inputs border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                class="w-[90%] signup-inputs border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                 placeholder="Enter Contact number" id="number" />
 
             <!-- <div class="w-[90%] flex gap-3"> -->
             <input type="text"
-                class="signup-inputs w-[90%] border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                class="signup-inputs w-[90%] border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                 placeholder="Enter App name" id="appname" />
             <!-- <input type="file"
-                    class="signup-inputs w-1/2 border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                    class="signup-inputs w-1/2 border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                     placeholder="Paste image url" id="imgurl" name="imgurl" /> -->
             <!-- </div> -->
 
             <div class="w-[90%] flex gap-3">
                 <input type="password"
-                    class="signup-inputs w-1/2 border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                    class="signup-inputs w-1/2 border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                     placeholder="Enter password" id="password" />
                 <input type="password"
-                    class="signup-inputs w-1/2 border border-green-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-green-400 transition-all duration-200"
+                    class="signup-inputs w-1/2 border border-blue-600 bg-transparent outline-none p-3 rounded-lg text-sm placeholder-gray-400 focus:border-blue-400 transition-all duration-200"
                     placeholder="Re-enter password" id="cpassword" />
             </div>
 
             <!-- Button -->
             <button id="next"
-                class="w-[90%] py-3 text-white cursor-pointer bg-green-500 hover:bg-green-600 text-black font-semibold text-lg rounded-lg transition-all duration-200 shadow-[0_0_5px_#00ff88] hover:shadow-[0_0_8px_#00ff88]">
+                class="w-[90%] py-3 text-white cursor-pointer bg-blue-500 hover:bg-blue-600 text-black font-semibold text-lg rounded-lg transition-all duration-200 shadow-[0_0_5px_#00ff88] hover:shadow-[0_0_8px_#00ff88]">
                 Next
             </button>
 
             <p class="text-gray-400 text-sm">
                 Already have an account?
-                <a href="/login" class="text-green-400 hover:underline">Login here</a>
+                <a href="/login" class="text-blue-400 hover:underline">Login here</a>
             </p>
         </div>
     </div>

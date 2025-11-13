@@ -25,7 +25,8 @@ logbox.classList.add('hidden')
 
 })
 leftarrow.addEventListener("click", () => {
-    leftbox.classList.toggle('hidden');
+  leftbox.classList.toggle('show');
+  // leftbox.style.tranform="translate(0%)"
     // console.log('asd');
 });
 
@@ -65,6 +66,7 @@ keyicon.innerHTML = keyicon.innerHTML === '❌' ? '🔑' : '❌';
 function activbtn(chandbtn, changredata) {
   [profile, Schem, Data, Auth].forEach(element => {
     element.classList.remove("bg-blue-700");
+     leftbox.classList.add('show');
   });
   chandbtn.classList.add("bg-blue-700");
 
