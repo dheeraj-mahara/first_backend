@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://kit.fontawesome.com/b3b89cf277.js" crossorigin="anonymous"></script>
-    <title>Document</title>
+    <title>Knight </title>
 </head>
 <style>
     * {
@@ -25,10 +25,11 @@
 
 
     @media screen and (max-width: 1000px) {
-      
-        .prebox{
+
+        .prebox {
             height: 45%;
         }
+
         .leftbox {
             display: flex;
             position: absolute;
@@ -91,6 +92,11 @@
             top: 27%;
         }
 
+        .copybtn {
+            left: 68%;
+            top: 43%;
+        }
+
     }
 
 
@@ -147,12 +153,32 @@
             font-size: 15px;
         }
 
-        /* .leftbox {
-            left: 10%;
-        } */
+        .simanage {
+            font-size: larger;
+        }
+
+        .sipara {
+            margin: 5px;
+            font-size: small;
+        }
+
+        .prebox {
+            margin: 0;
+            height: 48%;
+            font-size: small;
+            width: 100%;
+            margin-top: 20px;
+        }
+            .copybtn {
+        left: 69%;
+        top: 35%;
+    }
     }
 
     @media screen and (max-width: 400px) {
+
+            .copybtn {
+        top: 39%;}
 
         .alldata {
             width: 99%;
@@ -185,15 +211,27 @@
             margin: 0;
             top: 0;
         }
-        .leftinner{
+
+        .leftinner {
             width: 90%;
             align-items: center;
         }
-        .leftinner h2,button {
+
+        .leftinner h2 {
             width: 90%;
         }
-        .downprofile{width: 90%;
-        margin: auto;}
+
+        .Auth,
+        .Data,
+        .Schem,
+        .profile {
+            width: 90%;
+        }
+
+        .downprofile {
+            width: 90%;
+            margin: auto;
+        }
 
     }
 </style>
@@ -447,14 +485,15 @@
         <!-- 2  - (1) -->
         <div class="w-[80%] schemdata hidden">
             <h1
-                class=" pb-[10px] text-blue-500 font-semibold text-[30px] mt-[27px] border-b-[2px] border-white w-[100%]">
+                class=" simanage pb-[10px] text-blue-500 font-semibold text-[30px] mt-[27px] border-b-[2px] border-white w-[100%]">
                 <i class="fa-solid fa-wrench " style="color: #ffffff;"></i> Schema Api Management
             </h1>
-            <p class="text-blue-400 text-[18px] mt-[30px] ">API Name : Creat Collention Schema</p>
-            <p class="text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its fields
+            <p class=" sipara text-blue-400 text-[18px] mt-[30px] ">API Name : Creat Collention Schema</p>
+            <p class=" sipara text-gray-200">Decription Define a new data Collention (e.g.: 'product','post') and its
+                fields
                 using a JSON payload.</p>
 
-            <div  style="scrollbar-width: none; -ms-overflow-style: none;"
+            <div style="scrollbar-width: none; -ms-overflow-style: none;"
                 class=" prebox [2px] border-blue-400 m-[20px] h-[60%] w-[80%] rounded-[10px] bg-gray-900 overflow-auto">
                 <button
                     class=" copybtn border text-gray-200 border-blue-400 absolute top-[37%] left-[75%] rounded-[7px] p-1 w-[70px] bg-blue-700 font-bold "
